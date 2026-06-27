@@ -1,0 +1,107 @@
+{\rtf1\ansi\ansicpg936\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="zh-CN">\
+<head>\
+<meta charset="UTF-8">\
+<title>\uc0\u26071 \u34957 \u26263 \u39321 MBTI\u20154 \u26684 \u27979 \u35797  | HEMEON</title>\
+<style>\
+*\{box-sizing:border-box;margin:0;padding:0;font-family:"Microsoft Yahei"\}\
+body\{background:#f8f3ee;color:#333;padding:20px;max-width:900px;margin:0 auto\}\
+.title\{text-align:center;margin:30px 0\}\
+.title h1\{color:#91473e;font-size:28px\}\
+.title p\{color:#777;margin-top:8px\}\
+.dimension\{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0\}\
+.tag\{padding:6px 14px;border:1px solid #c8a89c;border-radius:20px;color:#91473e\}\
+.question\{background:#fff6f0;padding:18px;border-radius:12px;margin:16px 0\}\
+.q-title\{font-weight:bold;margin-bottom:10px\}\
+.opt\{margin:8px 0;cursor:pointer\}\
+.result-box\{display:none;background:#e9d8d0;padding:25px;border-radius:12px;margin-top:30px\}\
+button\{background:#91473e;color:white;border:none;padding:12px 30px;border-radius:30px;font-size:16px;margin-top:20px;cursor:pointer\}\
+</style>\
+</head>\
+<body>\
+<div class="title">\
+<h1>\uc0\u26071 \u34957 \u26263 \u39321 \u20154 \u26684 \u27979 \u35797 </h1>\
+<p>\uc0\u19996 \u26041 \u39118 \u38597 \u34255 \u34915 \u34946 \u65292 \u19968 \u32533 \u26263 \u39321 \u35782 \u26412 \u24515 </p>\
+</div>\
+<div class="dimension">\
+<span class="tag">I \uc0\u20869 \u25947 \u21547 \u33988  / E \u26126 \u23194 \u22806 \u25918 </span>\
+<span class="tag">S \uc0\u21476 \u38901 \u20256 \u32479  / N \u35799 \u24847 \u27675 \u22260 \u24863 </span>\
+<span class="tag">F \uc0\u24863 \u24615 \u20849 \u24773  / T \u29702 \u24615 \u23457 \u32654 </span>\
+<span class="tag">J \uc0\u31934 \u33268 \u35268 \u25972  / P \u26494 \u24347 \u38543 \u24615 </span>\
+</div>\
+\
+<div id="q-list"></div>\
+<div style="text-align:center">\
+<button onclick="calcResult()">\uc0\u26597 \u30475 \u25105 \u30340 \u34915 \u39321 \u20154 \u26684 </button>\
+</div>\
+\
+<div class="result-box" id="result">\
+<h2>\uc0\u20320 \u30340 \u19987 \u23646 \u26071 \u34957 \u39321 \u27675 \u20154 \u26684 \u65306 <span id="res-code"></span></h2>\
+<p id="res-desc" style="margin-top:12px;line-height:1.8"></p>\
+</div>\
+\
+<script>\
+const questions = [\
+\{q:"1.\uc0\u26071 \u34957 \u29256 \u22411 \u20320 \u26356 \u20559 \u29233 \u65311 ",a:["\u32032 \u38597 \u25910 \u33136 \u38271 \u27454 (I)","\u20142 \u33394 \u22823 \u25670 \u21360 \u33457 \u27454 (E)"]\},\
+\{q:"2.\uc0\u21916 \u27426 \u21738 \u31181 \u39321 \u27668 \u27987 \u24230 \u65311 ",a:["\u33509 \u26377 \u33509 \u26080 \u28129 \u26263 \u39321 (I)","\u30041 \u39321 \u26126 \u26174 \u27987 \u37057 \u39321 (E)"]\},\
+\{q:"3.\uc0\u38386 \u26247 \u31359 \u25645 \u22330 \u26223 \u20559 \u22909 \u65311 ",a:["\u33590 \u23460 \u23567 \u32858 \u29420 \u22788 (I)","\u23476 \u20250 \u24066 \u38598 \u22810 \u20154 \u31038 \u20132 (E)"]\},\
+\{q:"4.\uc0\u26071 \u34957 \u33457 \u32441 \u36873 \u25321 \u65311 ",a:["\u31481 \u26757 \u40857 \u20964 \u20256 \u32479 \u32441 \u26679 (S)","\u25277 \u35937 \u33402 \u26415 \u23567 \u20247 \u21360 \u33457 (N)"]\},\
+\{q:"5.\uc0\u29702 \u35299 \u34915 \u39321 \u25645 \u37197 \u26356 \u30475 \u37325 \u65311 ",a:["\u38754 \u26009 \u23395 \u33410 \u23454 \u29992 \u24615 (S)","\u30011 \u38754 \u25925 \u20107 \u27675 \u22260 \u24863 (N)"]\},\
+\{q:"6.\uc0\u36873 \u39321 \u27700 \u39318 \u35201 \u26631 \u20934 \u65311 ",a:["\u36148 \u21512 \u34915 \u29289 \u26448 \u36136 \u23395 \u33410 (S)","\u33829 \u36896 \u28010 \u28459 \u24847 \u22659 (N)"]\},\
+\{q:"7.\uc0\u25361 \u36873 \u39321 \u27675 \u20248 \u20808 \u65311 ",a:["\u38395 \u30528 \u27835 \u24840 \u20869 \u24515 (F)","\u21305 \u37197 \u26071 \u34957 \u37197 \u33394 \u29256 \u22411 (T)"]\},\
+\{q:"8.\uc0\u26368 \u25171 \u21160 \u20320 \u30340 \u26071 \u34957 \u20142 \u28857 \u65311 ",a:["\u19978 \u36523 \u36148 \u21512 \u33258 \u36523 \u28201 \u26580 \u27668 \u36136 (F)","\u21098 \u35009 \u24037 \u33402 \u35774 \u35745 \u24863 (T)"]\},\
+\{q:"9.\uc0\u20182 \u20154 \u25512 \u33616 \u25645 \u37197 \u20320 \u20250 \u65311 ",a:["\u34987 \u24773 \u24863 \u25925 \u20107 \u25171 \u21160 \u25509 \u21463 (F)","\u20919 \u38745 \u21028 \u26029 \u23457 \u32654 \u36923 \u36753 (T)"]\},\
+\{q:"10.\uc0\u26085 \u24120 \u31359 \u25645 \u20064 \u24815 \u65311 ",a:["\u20840 \u22871 \u39318 \u39280 \u39321 \u27675 \u25104 \u22871 \u25645 \u37197 (J)","\u38543 \u24515 \u28151 \u25645 \u33298 \u36866 \u31532 \u19968 (P)"]\},\
+\{q:"11.\uc0\u26071 \u34957 \u39321 \u34224 \u25910 \u32435 \u26041 \u24335 \u65311 ",a:["\u20998 \u31867 \u20998 \u21306 \u35268 \u25972 \u25670 \u25918 (J)","\u38543 \u25163 \u21462 \u29992 \u38543 \u24615 \u25918 \u32622 (P)"]\},\
+\{q:"12.\uc0\u20986 \u38376 \u31359 \u25645 \u29366 \u24577 \u65311 ",a:["\u25552 \u21069 \u25645 \u37197 \u23436 \u25972 \u19981 \u20986 \u38169 (J)","\u20020 \u26102 \u26356 \u25442 \u26494 \u24347 \u33258 \u22312 (P)"]\},\
+];\
+const score=\{I:0,E:0,S:0,N:0,F:0,T:0,J:0,P:0\};\
+const qWrap=document.getElementById("q-list");\
+questions.forEach((item,idx)=>\{\
+    let div=document.createElement("div");\
+    div.className="question";\
+    let html=`<div class="q-title">$\{item.q\}</div>`;\
+    item.a.forEach(opt=>\{\
+        let letter=opt.slice(-2,-1);\
+        html+=`<div class="opt"><input type="radio" name="q$\{idx\}" value="$\{letter\}"> $\{opt.slice(0,-3)\}</div>`\
+    \})\
+    div.innerHTML=html;\
+    qWrap.appendChild(div);\
+\})\
+function calcResult()\{\
+    Object.keys(score).forEach(k=>score[k]=0);\
+    questions.forEach((_,idx)=>\{\
+        let sel=document.querySelector(`input[name="q$\{idx\}"]:checked`);\
+        if(sel)score[sel.value]++;\
+    \})\
+    let IE=score.I>=score.E?"I":"E";\
+    let SN=score.S>=score.N?"S":"N";\
+    let FT=score.F>=score.T?"F":"T";\
+    let JP=score.J>=score.P?"J":"P";\
+    let code=IE+SN+FT+JP;\
+    let desc="";\
+    switch(code)\{\
+        case "INFP":desc="\uc0\u35799 \u24847 \u26263 \u39321 \u32773 \u65306 \u20559 \u29233 \u32032 \u33394 \u26263 \u32441 \u26071 \u34957 \u12289 \u30333 \u33457 \u26408 \u36136 \u28129 \u39321 \u65307 \u21916 \u29233 \u29420 \u22788 \u65292 \u36861 \u27714 \u34915 \u39321 \u30456 \u34701 \u30340 \u27835 \u24840 \u27675 \u22260 \u24863 \u12290 ";break;\
+        case "INFJ":desc="\uc0\u38597 \u33268 \u39118 \u39592 \u32773 \u65306 \u27491 \u32479 \u38271 \u27454 \u26071 \u34957 \u12289 \u28165 \u20919 \u26494 \u26575 \u35843 \u65307 \u20869 \u25947 \u33258 \u26377 \u39118 \u39592 \u65292 \u36861 \u27714 \u20154 \u12289 \u34915 \u12289 \u39321 \u27668 \u36136 \u32479 \u19968 \u12290 ";break;\
+        case "ISTJ":desc="\uc0\u20256 \u32479 \u23432 \u38901 \u32773 \u65306 \u22797 \u21476 \u32463 \u20856 \u26071 \u34957 \u12289 \u32769 \u24335 \u33457 \u39321 \u65307 \u22362 \u23432 \u20256 \u32479 \u19996 \u26041 \u23457 \u32654 \u65292 \u31359 \u25645 \u35268 \u25972 \u32771 \u31350 \u12290 ";break;\
+        case "ISTP":desc="\uc0\u26494 \u24347 \u25163 \u20316 \u20154 \u65306 \u31616 \u32422 \u25913 \u33391 \u30701 \u26071 \u34957 \u12289 \u22825 \u28982 \u33609 \u26408 \u39321 \u65307 \u27880 \u37325 \u31359 \u30528 \u33298 \u36866 \u65292 \u19981 \u21916 \u32321 \u22797 \u35013 \u39280 \u12290 ";break;\
+        case "ENFP":desc="\uc0\u28866 \u28459 \u30041 \u39321 \u32773 \u65306 \u20142 \u33394 \u21360 \u33457 \u22823 \u25670 \u26071 \u34957 \u12289 \u28165 \u29980 \u33457 \u26524 \u39321 \u65307 \u20048 \u20110 \u20998 \u20139 \u31359 \u25645 \u65292 \u39118 \u26684 \u28789 \u21160 \u22810 \u21464 \u12290 ";break;\
+        case "ENFJ":desc="\uc0\u39118 \u21326 \u24341 \u39046 \u32773 \u65306 \u37325 \u24037 \u21050 \u32483 \u31036 \u26381 \u26071 \u34957 \u12289 \u39333 \u37057 \u19996 \u26041 \u39321 \u65307 \u25797 \u38271 \u25645 \u37197 \u65292 \u20256 \u36882 \u20013 \u24335 \u38597 \u33268 \u32654 \u23398 \u12290 ";break;\
+        case "ESTJ":desc="\uc0\u31471 \u24196 \u21517 \u23195 \u32773 \u65306 \u38271 \u27454 \u31036 \u26381 \u26071 \u34957 \u12289 \u27785 \u31283 \u26408 \u36136 \u33457 \u39321 \u65307 \u31359 \u25645 \u20840 \u22871 \u31934 \u33268 \u65292 \u36866 \u37197 \u27491 \u24335 \u38534 \u37325 \u22330 \u21512 \u12290 ";break;\
+        case "ESTP":desc="\uc0\u28789 \u21160 \u26102 \u39654 \u32773 \u65306 \u30701 \u27454 \u25913 \u33391 \u26071 \u34957 \u12289 \u28165 \u29245 \u26577 \u27224 \u39321 \u65307 \u28909 \u34935 \u28526 \u27969 \u28151 \u25645 \u65292 \u19981 \u25304 \u27877 \u20256 \u32479 \u35268 \u30697 \u12290 ";break;\
+        default:desc="\uc0\u28201 \u28070 \u30334 \u25645 \u27668 \u36136 \u65306 \u24179 \u34913 \u20256 \u32479 \u19982 \u28010 \u28459 \u65292 \u21487 \u39550 \u39533 \u22810 \u31181 \u26071 \u34957 \u19982 \u39321 \u35843 \u39118 \u26684 \u12290 "\
+    \}\
+    document.getElementById("res-code").innerText=code;\
+    document.getElementById("res-desc").innerText=desc;\
+    document.getElementById("result").style.display="block";\
+\}\
+</script>\
+</body>\
+</html>}
